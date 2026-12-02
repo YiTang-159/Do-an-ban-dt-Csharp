@@ -44,6 +44,39 @@ namespace QuanLyBanDienThoai.BUS
             }
         }
 
+        // Dành cho Web: đăng nhập trang quản trị, chỉ nhận tài khoản Admin đang hoạt động.
+        // Trả về "" nếu hợp lệ (tk là tài khoản đăng nhập), ngược lại là thông báo lỗi. Không ghi PhienDangNhap.
+        public string DangNhapAdmin(string tenDangNhap, string matKhau, out TaiKhoan tk)
+        {
+            tk = null;
+            tenDangNhap = (tenDangNhap ?? "").Trim();
+            if (tenDangNhap == "" || string.IsNullOrEmpty(matKhau)) return "Hãy nhập tên đăng nhập và mật khẩu";
+            try
+            {
+                TaiKhoan t = dao.GetByTenDangNhap(tenDangNhap);
+                bool dung = t != null && System.Security.Cryptography.CryptographicOperations.FixedTimeEquals(
+                    System.Text.Encoding.UTF8.GetBytes(t.MatKhau ?? ""),
+                    System.Text.Encoding.UTF8.GetBytes(MatKhauHelper.Bam(matKhau)));
+                if (!dung || !t.TrangThai || t.VaiTro != VaiTroTK.Admin)
+                    return "Thông tin đăng nhập không đúng hoặc tài khoản không có quyền Admin.";
+                tk = t;
+                return "";
+            }
+            catch (Exception)
+            {
+                return "Không kết nối được SQL Server để xác thực tài khoản.";
+            }
+        }
+
+        // Dành cho Web: đọc lại tài khoản Admin từ CSDL ở mỗi request. Trả về null nếu không còn tồn tại, bị khóa hoặc không phải Admin.
+        // Nếu không truy cập được CSDL thì ném lại ngoại lệ để GUI báo lỗi kết nối.
+        public TaiKhoan LayAdminConHieuLuc(string tenDangNhap)
+        {
+            TaiKhoan t = dao.GetByTenDangNhap(tenDangNhap ?? "");
+            if (t == null || !t.TrangThai || t.VaiTro != VaiTroTK.Admin) return null;
+            return t;
+        }
+
         private static string KiemTraTaiKhoan(string tenDangNhap, string matKhau, string nhapLai)
         {
             if (!Regex.IsMatch((tenDangNhap ?? "").Trim(), @"^[A-Za-z0-9_.]{4,50}$"))

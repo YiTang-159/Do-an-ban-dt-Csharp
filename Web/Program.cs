@@ -7,6 +7,7 @@ builder.Services.AddScoped<QuanLyBanDienThoai.BUS.HangDTBUS>();
 builder.Services.AddScoped<QuanLyBanDienThoai.BUS.LoaiDienThoaiBUS>();
 builder.Services.AddScoped<QuanLyBanDienThoai.BUS.DienThoaiBUS>();
 builder.Services.AddScoped<QuanLyBanDienThoai.BUS.KhachHangBUS>();
+builder.Services.AddScoped<QuanLyBanDienThoai.BUS.TaiKhoanBUS>();
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
     .AddCookie(options =>
     {
@@ -32,8 +33,8 @@ app.Use(async (ctx, next) =>
         var username = ctx.User.Identity.Name;
         try
         {
-            var account = new QuanLyBanDienThoai.DAO.TaiKhoanDAO().GetByTenDangNhap(username ?? "");
-            if (account == null || !account.TrangThai || account.VaiTro != QuanLyBanDienThoai.DTO.VaiTroTK.Admin)
+            var account = new QuanLyBanDienThoai.BUS.TaiKhoanBUS().LayAdminConHieuLuc(username ?? "");
+            if (account == null)
             {
                 await ctx.SignOutAsync(CookieAuthenticationDefaults.AuthenticationScheme);
                 ctx.Response.Redirect("/Login");
