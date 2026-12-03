@@ -12,7 +12,7 @@ namespace QuanLyBanDienThoai.DAO
         public ArrayList GetAll()
         {
             DataTable dt = MyConnection.ExecuteQuery(
-                "SELECT p.MaPN, p.NgayNhap, p.TongTien, p.MaNCC, n.TenNCC, p.MaNV, v.Ho + N' ' + v.Ten AS TenNhanVien " +
+                "SELECT p.MaPN, p.NgayNhap, ISNULL((SELECT SUM(c.ThanhTien) FROM CHITIETPHIEUNHAPHANG c WHERE c.MaPN = p.MaPN), p.TongTien) AS TongTien, p.MaNCC, n.TenNCC, p.MaNV, v.Ho + N' ' + v.Ten AS TenNhanVien " +
                 "FROM PHIEUNHAPHANG p JOIN NHACUNGCAP n ON p.MaNCC = n.MaNCC JOIN NHANVIEN v ON p.MaNV = v.MaNV " +
                 "ORDER BY p.MaPN DESC");
             ArrayList ds = new ArrayList();

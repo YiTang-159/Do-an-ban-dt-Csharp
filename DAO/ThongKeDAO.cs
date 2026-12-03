@@ -22,7 +22,7 @@ namespace QuanLyBanDienThoai.DAO
             "FROM HOADON h WHERE h.NgayLap>=@p0 AND h.NgayLap<@p1",
             new object[]{tuNgay.Date,denNgay.Date.AddDays(1)}));
         public ArrayList LayChi(DateTime tuNgay,DateTime denNgay)=>Doc(MyConnection.ExecuteQuery(
-            "SELECT CAST(p.MaPN AS NVARCHAR(20)) AS DoiTuong,p.NgayNhap AS Ngay,p.TongTien AS SoTien "+
+            "SELECT CAST(p.MaPN AS NVARCHAR(20)) AS DoiTuong,p.NgayNhap AS Ngay,ISNULL((SELECT SUM(c.ThanhTien) FROM CHITIETPHIEUNHAPHANG c WHERE c.MaPN=p.MaPN),p.TongTien) AS SoTien "+
             "FROM PHIEUNHAPHANG p WHERE p.NgayNhap>=@p0 AND p.NgayNhap<@p1",
             new object[]{tuNgay.Date,denNgay.Date.AddDays(1)}));
         public ArrayList TheoNhanVien(DateTime tuNgay,DateTime denNgay)=>Doc(MyConnection.ExecuteQuery(
