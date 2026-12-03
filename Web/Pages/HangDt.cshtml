@@ -1,5 +1,5 @@
-@page
-@model QuanLyBanDienThoai.Web.Pages.IndexModel
+@page "/"
+@model QuanLyBanDienThoai.Web.Pages.HangDTModel
 @{
     ViewData["Title"] = "Hãng điện thoại";
     ViewData["MoTa"] = "Quản lý danh mục hãng sản xuất điện thoại của cửa hàng.";
@@ -35,19 +35,19 @@
             }
             @if (dangSua)
             {
-                <a class="btn btn-ghost" asp-page="/Index" asp-route-TuKhoa="@Model.TuKhoa">Hủy sửa</a>
+                <a class="btn btn-ghost" asp-page="/HangDT" asp-route-TuKhoa="@Model.TuKhoa">Hủy sửa</a>
             }
         </form>
     </section>
 
     <section class="card" aria-labelledby="list">
         <h2 id="list">Danh sách hãng</h2>
-        <form method="get" asp-page="/Index" class="search">
+        <form method="get" asp-page="/HangDT" class="search">
             <label for="TuKhoa">Tìm theo mã, tên hoặc quốc gia</label>
             <div class="actions">
                 <input asp-for="TuKhoa" type="search">
                 <button type="submit" class="btn">Tìm</button>
-                <a class="btn btn-ghost" asp-page="/Index">Hiện tất cả</a>
+                <a class="btn btn-ghost" asp-page="/HangDT">Hiện tất cả</a>
             </div>
         </form>
 
@@ -68,7 +68,7 @@
                                 <td>@(string.IsNullOrWhiteSpace(hang.QuocGia) ? "—" : hang.QuocGia)</td>
                                 <td>
                                     <div class="actions">
-                                        <a class="btn btn-sm btn-edit" asp-page="/Index" asp-route-sua="@hang.MaHang" asp-route-TuKhoa="@Model.TuKhoa">Sửa</a>
+                                        <a class="btn btn-sm btn-edit" asp-page="/HangDT" asp-route-sua="@hang.MaHang" asp-route-TuKhoa="@Model.TuKhoa">Sửa</a>
                                         <form method="post" asp-page-handler="Xoa" asp-route-TuKhoa="@Model.TuKhoa"
                                               onsubmit="return confirm('Xóa hãng điện thoại đã chọn?');">
                                             <input type="hidden" name="maHang" value="@hang.MaHang">

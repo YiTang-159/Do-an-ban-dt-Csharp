@@ -14,7 +14,7 @@ public class LoginModel : PageModel
     [BindProperty, Required] public string TenDangNhap { get; set; } = "";
     [BindProperty, Required] public string MatKhau { get; set; } = "";
     public string? Loi { get; private set; }
-    public IActionResult OnGet() => User.Identity?.IsAuthenticated == true ? RedirectToPage("/Index") : Page();
+    public IActionResult OnGet() => User.Identity?.IsAuthenticated == true ? RedirectToPage("/HangDT") : Page();
     public async Task<IActionResult> OnPostAsync()
     {
         if (!ModelState.IsValid) return Page();
@@ -23,6 +23,6 @@ public class LoginModel : PageModel
         var claims = new[] { new Claim(ClaimTypes.Name, tk.TenDangNhap), new Claim(ClaimTypes.Role, VaiTroTK.Admin) };
         await HttpContext.SignInAsync(CookieAuthenticationDefaults.AuthenticationScheme,
             new ClaimsPrincipal(new ClaimsIdentity(claims, CookieAuthenticationDefaults.AuthenticationScheme)));
-        return RedirectToPage("/Index");
+        return RedirectToPage("/HangDT");
     }
 }

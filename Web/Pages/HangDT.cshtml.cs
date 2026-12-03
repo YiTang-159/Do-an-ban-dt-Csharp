@@ -8,7 +8,7 @@ using QuanLyBanDienThoai.DTO;
 namespace QuanLyBanDienThoai.Web.Pages;
 
 [Authorize(Roles = "Admin")]
-public class IndexModel(HangDTBUS bus, ILogger<IndexModel> logger) : PageModel
+public class HangDTModel(HangDTBUS bus, ILogger<HangDTModel> logger) : PageModel
 {
     [BindProperty(SupportsGet = true)]
     public string? TuKhoa { get; set; }
