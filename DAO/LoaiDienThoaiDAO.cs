@@ -43,5 +43,6 @@ namespace QuanLyBanDienThoai.DAO
                 "DELETE FROM LOAIDIENTHOAI WHERE MaLoai = @p0",
                 new object[] { maLoai });
         }
+      
     }
 }

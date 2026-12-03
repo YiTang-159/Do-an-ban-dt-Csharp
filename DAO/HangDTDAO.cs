@@ -2,7 +2,6 @@
 using System.Collections;
 using System.Data;
 using QuanLyBanDienThoai.DTO;
-
 namespace QuanLyBanDienThoai.DAO
 {
     // Chỉ nơi này có SQL. Không có hàm tìm kiếm: BUS lọc trên ArrayList.
@@ -23,7 +22,7 @@ namespace QuanLyBanDienThoai.DAO
             }
             return ds;
         }
-
+     
         // MaHang là IDENTITY nên không có trong câu INSERT
         public int Insert(HangDT x)
         {
@@ -31,14 +30,14 @@ namespace QuanLyBanDienThoai.DAO
                 "INSERT INTO HANGDT(TenHang, QuocGia) VALUES(@p0, @p1)",
                 new object[] { x.TenHang, x.QuocGia });
         }
-
+    
         public int Update(HangDT x)
         {
             return MyConnection.ExecuteNonQuery(
                 "UPDATE HANGDT SET TenHang = @p0, QuocGia = @p1 WHERE MaHang = @p2",
                 new object[] { x.TenHang, x.QuocGia, x.MaHang });
         }
-
+      
         public int Delete(int maHang)
         {
             return MyConnection.ExecuteNonQuery(

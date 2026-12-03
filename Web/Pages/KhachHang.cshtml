@@ -1,38 +1,22 @@
 @page
 @model QuanLyBanDienThoai.Web.Pages.KhachHangModel
 @{
+    ViewData["Title"] = "Khách hàng";
+    ViewData["MoTa"] = "Quản lý thông tin khách hàng và điểm tích lũy.";
     var dangSua = Model.Nhap.MaKH > 0;
 }
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Quản lý khách hàng</title>
-    <link rel="stylesheet" href="~/site.css" asp-append-version="true">
-</head>
-<body>
-<main>
-    <header>
-        <p class="eyebrow">QUẢN LÝ CỬA HÀNG ĐIỆN THOẠI</p>
-        <h1>Khách hàng</h1>
-        <form method="post" asp-page="/Logout"><button type="submit">Đăng xuất Admin</button></form>
-        <p>Quản lý danh mục khách hàng dùng chung với ứng dụng WinForms.</p>
-        <p><a asp-page="/Index" style="color:#d8e8fa">Hãng điện thoại</a> | <a asp-page="/LoaiDienThoai" style="color:#d8e8fa">Loại điện thoại</a> | <a asp-page="/DienThoai" style="color:#d8e8fa">Điện thoại</a> | <strong>Khách hàng</strong></p>
-    </header>
-
-    @if (Model.ThongBao is not null)
+@if (Model.ThongBao is not null)
     {
-        <p class="success" role="status">@Model.ThongBao</p>
+        <div class="alert alert-success" role="status">@Model.ThongBao</div>
     }
     @if (Model.LoiTai is not null)
     {
-        <p class="error" role="alert">@Model.LoiTai</p>
+        <div class="alert alert-error" role="alert">@Model.LoiTai</div>
     }
 
     <section class="card" aria-labelledby="editor">
         <h2 id="editor">@(dangSua ? $"Sửa khách hàng #{Model.Nhap.MaKH}" : "Thêm khách hàng")</h2>
-        <div asp-validation-summary="ModelOnly" class="error" role="alert"></div>
+        <div asp-validation-summary="ModelOnly" class="alert alert-error" role="alert"></div>
         <form method="post" asp-page-handler="Luu" asp-route-TuKhoa="@Model.TuKhoa">
             <input asp-for="Nhap.MaKH" type="hidden">
             <div class="fields">
@@ -69,11 +53,11 @@
             </div>
             @if (Model.LoiTai is null)
             {
-                <button type="submit">@(dangSua ? "Lưu thay đổi" : "Thêm khách hàng")</button>
+                <button type="submit" class="btn btn-primary">@(dangSua ? "Lưu thay đổi" : "Thêm khách hàng")</button>
             }
             @if (dangSua)
             {
-                <a asp-page="/KhachHang" asp-route-TuKhoa="@Model.TuKhoa">Hủy sửa</a>
+                <a class="btn btn-ghost" asp-page="/KhachHang" asp-route-TuKhoa="@Model.TuKhoa">Hủy sửa</a>
             }
         </form>
     </section>
@@ -84,8 +68,8 @@
             <label for="TuKhoa">Tìm theo mã, tên, SĐT, email hoặc địa chỉ</label>
             <div class="actions">
                 <input asp-for="TuKhoa" type="search" placeholder="Nhập từ khóa tìm kiếm...">
-                <button type="submit">Tìm</button>
-                <a asp-page="/KhachHang">Hiện tất cả</a>
+                <button type="submit" class="btn">Tìm</button>
+                <a class="btn btn-ghost" asp-page="/KhachHang">Hiện tất cả</a>
             </div>
         </form>
 
@@ -121,11 +105,11 @@
                                 <td>@kh.DiemTichLuy</td>
                                 <td>
                                     <div class="actions">
-                                        <a asp-page="/KhachHang" asp-route-sua="@kh.MaKH" asp-route-TuKhoa="@Model.TuKhoa">Sửa</a>
+                                        <a class="btn btn-sm btn-edit" asp-page="/KhachHang" asp-route-sua="@kh.MaKH" asp-route-TuKhoa="@Model.TuKhoa">Sửa</a>
                                         <form method="post" asp-page-handler="Xoa" asp-route-TuKhoa="@Model.TuKhoa"
                                               onsubmit="return confirm('Bạn có chắc chắn muốn xóa khách hàng này?');">
                                             <input type="hidden" name="maKH" value="@kh.MaKH">
-                                            <button type="submit" class="delete">Xóa</button>
+                                            <button type="submit" class="btn btn-sm btn-danger">Xóa</button>
                                         </form>
                                     </div>
                                 </td>
@@ -137,7 +121,3 @@
             }
         }
     </section>
-</main>
-</body>
-</html>
-

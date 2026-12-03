@@ -1,0 +1,22 @@
+@page
+@attribute [Microsoft.AspNetCore.Authorization.AllowAnonymous]
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Không có quyền truy cập · PhoneStore Admin</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true">
+</head>
+<body class="auth-body">
+<main class="auth-card">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+    <h1>Không có quyền truy cập</h1>
+    <p class="lead">Tài khoản của bạn không có quyền xem trang này. Chỉ Admin của cửa hàng mới được quản lý hệ thống.</p>
+    <a class="btn btn-primary" asp-page="/Login">Đăng nhập tài khoản khác</a>
+</main>
+</body>
+</html>

@@ -1,3 +1,34 @@
 @page
 @model QuanLyBanDienThoai.Web.Pages.LoginModel
-<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Đăng nhập Admin</title><link rel="stylesheet" href="~/site.css"></head><body><main><section class="card"><h1>Đăng nhập quản trị</h1><p>Chỉ tài khoản Admin của cửa hàng mới có quyền quản lý hãng điện thoại.</p>@if(Model.Loi != null){<p class="error" role="alert">@Model.Loi</p>}<form method="post"><label>Tên đăng nhập <input asp-for="TenDangNhap" autocomplete="username" required></label><label>Mật khẩu <input asp-for="MatKhau" type="password" autocomplete="current-password" required></label><button type="submit">Đăng nhập</button></form></section></main></body></html>
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đăng nhập · PhoneStore Admin</title>
+    <link rel="stylesheet" href="~/site.css" asp-append-version="true">
+</head>
+<body class="auth-body">
+<main class="auth-card">
+    <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></span>
+    <h1>Đăng nhập quản trị</h1>
+    <p class="lead">Dùng tài khoản Admin của cửa hàng để quản lý hệ thống.</p>
+    @if (Model.Loi != null)
+    {
+        <div class="alert alert-error" role="alert">@Model.Loi</div>
+    }
+    <form method="post">
+        <label>Tên đăng nhập
+            <input asp-for="TenDangNhap" autocomplete="username" required autofocus>
+        </label>
+        <label>Mật khẩu
+            <input asp-for="MatKhau" type="password" autocomplete="current-password" required>
+        </label>
+        <button type="submit" class="btn btn-primary">Đăng nhập</button>
+    </form>
+</main>
+</body>
+</html>
